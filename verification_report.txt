@@ -1,0 +1,12 @@
+============================================================
+TAMPER-EVIDENT LOG VERIFICATION REPORT
+Generated : 2026-04-22T08:44:29.023625+00:00
+Total Logs: 2
+Status    : TAMPERED
+============================================================
+
+ISSUES DETECTED:
+
+  [TAMPERED] @ index 1: Hash mismatch at index 1 — content was modified
+
+============================================================

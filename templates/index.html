@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="ChainGuard – Tamper-Evident Logging System Dashboard"/>
+  <title>ChainGuard | Tamper-Evident Log System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="logo-text">Chain<span>Guard</span></div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-nav="dashboard" id="nav-dashboard">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </a>
+      <a href="#" class="nav-item" data-nav="add-event" id="nav-add">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+        Add Event
+      </a>
+      <a href="#" class="nav-item" data-nav="logs" id="nav-logs">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        Logs
+      </a>
+      <a href="#" class="nav-item" data-nav="reports" id="nav-reports">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Reports
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">v2.0.0 · Secure Chain</div>
+  </aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="topbar-center">
+        <h1 class="topbar-title">Security Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-time">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span id="ist-time">--:--:-- IST</span>
+        </div>
+        <div class="topbar-sep"></div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+        <div class="topbar-sep"></div>
+        <div class="chain-status-badge" id="chain-status-badge">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="chain-status-text">CHAIN OK</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ═══ WORKFLOW STEP BAR ═══ -->
+      <div class="workflow-bar" id="workflow-bar">
+        <div class="step active" data-nav="dashboard">
+          <div class="step-circle">1</div>
+          <span class="step-label">Dashboard</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step" data-nav="add-event">
+          <div class="step-circle">2</div>
+          <span class="step-label">Add Event</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step" data-nav="logs">
+          <div class="step-circle">3</div>
+          <span class="step-label">Logs</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step" data-nav="reports">
+          <div class="step-circle">4</div>
+          <span class="step-label">Verify & Report</span>
+        </div>
+      </div>
+
+      <!-- ═══ SECTION: Dashboard ═══ -->
+      <div class="section active" data-section="dashboard">
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-icon stat-icon-blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </div>
+            <div class="stat-card-body">
+              <div class="stat-label">Total Logs</div>
+              <div class="stat-value" id="stat-total">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-icon stat-icon-green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div class="stat-card-body">
+              <div class="stat-label">Chain Status</div>
+              <div class="stat-value" id="stat-chain">UNVERIFIED</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-icon stat-icon-purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="stat-card-body">
+              <div class="stat-label">Last Verified</div>
+              <div class="stat-value stat-small" id="stat-verified">Never</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-icon stat-icon-amber">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/>
+                <line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>
+              </svg>
+            </div>
+            <div class="stat-card-body">
+              <div class="stat-label">Last Hash</div>
+              <div class="stat-value stat-mono stat-small" id="stat-hash">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel-full">
+          <div class="panel-header">
+            <div class="panel-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              Recent Logs
+            </div>
+            <div class="panel-badge" id="log-count-badge">0 entries</div>
+          </div>
+          <div class="table-wrap">
+            <table id="log-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Timestamp (IST)</th>
+                  <th>Type</th>
+                  <th>Description</th>
+                  <th>Prev Hash</th>
+                  <th>Curr Hash</th>
+                </tr>
+              </thead>
+              <tbody id="log-tbody">
+                <tr class="empty-row">
+                  <td colspan="6">No log entries yet. Add an event to begin.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ═══ SECTION: Add Event ═══ -->
+      <div class="section" data-section="add-event">
+        <section class="panel panel-form">
+          <div class="panel-header">
+            <div class="panel-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+              </svg>
+              Add Event
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="form-group">
+              <label class="form-label" for="event-type">Event Type</label>
+              <select id="event-type" class="form-select">
+                <option value="">Select type…</option>
+                <option value="LOGIN">LOGIN</option>
+                <option value="LOGOUT">LOGOUT</option>
+                <option value="ACCESS">ACCESS</option>
+                <option value="ERROR">ERROR</option>
+                <option value="ALERT">ALERT</option>
+                <option value="AUDIT">AUDIT</option>
+                <option value="SYSTEM">SYSTEM</option>
+                <option value="CUSTOM">CUSTOM</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="description">Description</label>
+              <input id="description" type="text" class="form-input" placeholder="Describe the event…" autocomplete="off"/>
+            </div>
+            <button id="add-btn" class="btn btn-primary btn-full">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
+              </svg>
+              Append to Chain
+            </button>
+            <div id="add-msg" class="form-msg"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ═══ SECTION: Logs ═══ -->
+      <div class="section" data-section="logs">
+        <section class="panel panel-full">
+          <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+            <div class="panel-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+              Full Log Chain
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px; margin-left: auto;">
+              <div style="position: relative;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%);">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="log-search-input" class="form-input" placeholder="Search by type, date..." style="padding-left: 32px; width: 220px;" autocomplete="off"/>
+              </div>
+              <div class="panel-badge" id="log-count-badge-full">0 entries</div>
+            </div>
+          </div>
+          <div class="table-wrap table-wrap-full">
+            <table id="log-table-full">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Timestamp (IST)</th>
+                  <th>Type</th>
+                  <th>Description</th>
+                  <th>Prev Hash</th>
+                  <th>Curr Hash</th>
+                </tr>
+              </thead>
+              <tbody id="log-tbody-full">
+                <tr class="empty-row">
+                  <td colspan="6">No log entries yet. Add an event to begin.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ═══ SECTION: Reports ═══ -->
+      <div class="section" data-section="reports">
+        <section class="panel panel-form">
+          <div class="panel-header">
+            <div class="panel-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              Actions &amp; Reports
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="action-grid">
+              <button id="verify-btn" class="btn btn-verify">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <polyline points="9 11 12 14 22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+                Verify Chain
+              </button>
+              <button id="tamper-btn" class="btn btn-secondary" style="color: var(--red); border-color: var(--red-bg);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                Tamper Data
+              </button>
+              <button id="refresh-btn" class="btn btn-secondary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <polyline points="23 4 23 10 17 10"/>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+                Refresh
+              </button>
+              <button id="download-btn" class="btn btn-secondary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Download Report
+              </button>
+              <button id="clear-btn" class="btn btn-danger">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <polyline points="3 6 5 6 21 6"/>
+                  <path d="M19 6l-1 14H6L5 6"/>
+                  <path d="M10 11v6M14 11v6"/>
+                </svg>
+                Clear Logs
+              </button>
+            </div>
+
+            <div class="verify-result-box" id="verify-result-box" style="display:none">
+              <div id="verify-result-inner"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
